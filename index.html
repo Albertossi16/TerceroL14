@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Lección 14 – Ecuaciones de Segundo Grado | Colegio Escolaris</title>
+    <meta name="description"
+        content="Guía didáctica interactiva - Lección 14: Ecuaciones de Segundo Grado para Tercero Básico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --naranja: #db6015;
+            --amarillo: #f7be00;
+            --azul: #244b5a;
+            --rojo: #993921;
+            --bg: #f0f8ff;
+            --blanco: #fff;
+            --sombra: 0 8px 32px rgba(36, 75, 90, .12)
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw
+        }
+
+        .pres {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 80px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .5s, transform .5s;
+            transform: translateX(60px);
+            overflow-y: auto
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(0)
+        }
+
+        .slide.exit-left {
+            opacity: 0;
+            transform: translateX(-60px)
+        }
+
+        .slide.exit-right {
+            opacity: 0;
+            transform: translateX(60px)
+        }
+
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            background: var(--azul);
+            color: #fff;
+            border: none;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
+            transition: all .3s
+        }
+
+        .nav-arrow:hover {
+            background: var(--naranja);
+            transform: translateY(-50%) scale(1.12)
+        }
+
+        .nav-arrow:active {
+            transform: translateY(-50%) scale(.95)
+        }
+
+        .nav-left {
+            left: 18px
+        }
+
+        .nav-right {
+            right: 18px
+        }
+
+        .nav-arrow:disabled {
+            opacity: .3;
+            cursor: default;
+            transform: translateY(-50%)
+        }
+
+        .nav-arrow:disabled:hover {
+            background: var(--azul);
+            transform: translateY(-50%)
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--naranja), var(--amarillo));
+            transition: width .4s;
+            z-index: 100;
+            border-radius: 0 3px 0 0
+        }
+
+        .slide-num {
+            position: fixed;
+            bottom: 14px;
+            right: 24px;
+            font-size: 13px;
+            color: var(--azul);
+            opacity: .7;
+            z-index: 100
+        }
+
+        h1 {
+            font-size: 2.4em;
+            font-weight: 700;
+            color: var(--azul);
+            margin-bottom: 16px;
+            text-align: center;
+            line-height: 1.2
+        }
+
+        h2 {
+            font-size: 1.7em;
+            font-weight: 700;
+            color: var(--azul);
+            margin-bottom: 14px;
+            text-align: center
+        }
+
+        h3 {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--naranja);
+            margin-bottom: 10px
+        }
+
+        p,
+        .desc {
+            font-size: 1.1em;
+            color: #333;
+            text-align: center;
+            line-height: 1.6;
+            max-width: 700px
+        }
+
+        .card {
+            background: var(--blanco);
+            border-radius: 20px;
+            padding: 36px 40px;
+            box-shadow: var(--sombra);
+            max-width: 780px;
+            width: 100%
+        }
+
+        .hl-orange {
+            background: linear-gradient(135deg, var(--naranja), var(--rojo));
+            color: #fff;
+            padding: 18px 32px;
+            border-radius: 14px;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-align: center;
+            margin: 16px auto;
+            max-width: 600px;
+            box-shadow: 0 4px 20px rgba(219, 96, 21, .3)
+        }
+
+        .hl-blue {
+            background: linear-gradient(135deg, var(--azul), #1a6b8a);
+            color: #fff;
+            padding: 18px 32px;
+            border-radius: 14px;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-align: center;
+            margin: 16px auto;
+            max-width: 600px
+        }
+
+        .hl-green {
+            background: linear-gradient(135deg, #2d8659, #45b87f);
+            color: #fff;
+            padding: 16px 28px;
+            border-radius: 14px;
+            font-size: 1.2em;
+            font-weight: 700;
+            text-align: center;
+            margin: 14px auto;
+            max-width: 550px
+        }
+
+        .obj-list {
+            list-style: none;
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        .obj-list li {
+            padding: 12px 18px;
+            margin: 8px 0;
+            background: var(--bg);
+            border-left: 5px solid var(--naranja);
+            border-radius: 0 12px 12px 0;
+            font-size: 1.05em;
+            color: var(--azul);
+            transition: transform .2s
+        }
+
+        .obj-list li:hover {
+            transform: translateX(6px)
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--amarillo);
+            color: var(--azul);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: .85em;
+            font-weight: 700;
+            margin-bottom: 8px
+        }
+
+        .emoji-big {
+            font-size: 3em;
+            margin-bottom: 12px;
+            display: block;
+            text-align: center
+        }
+
+        .anim-float {
+            animation: floaty 3s ease-in-out infinite
+        }
+
+        @keyframes floaty {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-8px)
+            }
+        }
+
+        .anim-pulse {
+            animation: pulse 2s ease-in-out infinite
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.04)
+            }
+        }
+
+        .example-box {
+            background: var(--bg);
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin: 10px auto;
+            max-width: 600px;
+            text-align: left
+        }
+
+        .example-box .ex-label {
+            font-weight: 700;
+            color: var(--naranja);
+            margin-bottom: 6px;
+            font-size: 1em
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, var(--azul), #1a6b8a);
+            color: #fff;
+            padding: 20px 36px;
+            border-radius: 16px;
+            font-size: 1.6em;
+            font-weight: 700;
+            text-align: center;
+            margin: 16px auto;
+            max-width: 500px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 20px rgba(36, 75, 90, .25)
+        }
+
+        .calc-box {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 8px auto;
+            max-width: 600px;
+            text-align: center;
+            font-size: 1.05em;
+            color: var(--azul);
+            border-left: 4px solid var(--naranja)
+        }
+
+        .calc-box .step {
+            font-weight: 600
+        }
+
+        .calc-box .res {
+            color: var(--naranja);
+            font-weight: 700
+        }
+
+        .step-grid {
+            display: inline-grid;
+            grid-template-columns: auto auto auto;
+            gap: 4px 10px;
+            font-size: 1.1em;
+            font-weight: 700;
+            color: var(--azul);
+            text-align: left;
+            margin: 10px auto
+        }
+
+        .step-grid .lbl {
+            color: var(--naranja);
+            font-size: .85em;
+            font-weight: 600;
+            grid-column: 1 / -1;
+            margin-top: 8px
+        }
+
+        .step-grid .lbl:first-child {
+            margin-top: 0
+        }
+
+        .step-grid .r {
+            text-align: right
+        }
+
+        .step-grid .sol {
+            color: var(--naranja)
+        }
+
+        .kw-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            max-width: 650px;
+            margin: 10px auto
+        }
+
+        .kw-card {
+            background: var(--blanco);
+            border: 2px solid var(--amarillo);
+            border-radius: 14px;
+            padding: 18px;
+            text-align: center;
+            transition: transform .3s, box-shadow .3s
+        }
+
+        .kw-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .1)
+        }
+
+        .kw-card strong {
+            display: block;
+            font-size: 1.15em;
+            color: var(--naranja);
+            margin-bottom: 6px
+        }
+
+        .kw-card span {
+            font-size: .95em;
+            color: #555
+        }
+
+        .qbox {
+            max-width: 650px;
+            width: 100%
+        }
+
+        .q-item {
+            margin-bottom: 20px;
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 14px
+        }
+
+        .q-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--azul);
+            margin-bottom: 12px;
+            text-align: center
+        }
+
+        .q-opts {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .q-btn {
+            background: var(--blanco);
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all .3s;
+            text-align: left;
+            font-family: inherit
+        }
+
+        .q-btn:hover:not(:disabled) {
+            border-color: var(--naranja);
+            background: #fff8f0
+        }
+
+        .q-btn.ok {
+            background: #e6f9ee;
+            border-color: #2d8659;
+            color: #2d8659;
+            font-weight: 600
+        }
+
+        .q-btn.no {
+            background: #fde8e8;
+            border-color: var(--rojo);
+            color: var(--rojo)
+        }
+
+        .q-fb {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: .95em;
+            display: none;
+            text-align: center
+        }
+
+        .q-fb.show {
+            display: block
+        }
+
+        .q-fb.good {
+            background: #e6f9ee;
+            color: #1a6b3a;
+            border: 1px solid #b2e4c8
+        }
+
+        .q-fb.bad {
+            background: #fde8e8;
+            color: var(--rojo);
+            border: 1px solid #f5c2c2
+        }
+
+        .retry {
+            display: none;
+            margin: 10px auto 0;
+            padding: 8px 24px;
+            background: var(--naranja);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: .95em;
+            font-weight: 600;
+            font-family: inherit
+        }
+
+        .retry:hover {
+            background: var(--rojo)
+        }
+
+        .g-card {
+            background: var(--blanco);
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            padding: 16px;
+            margin: 8px 0;
+            text-align: center;
+            transition: all .3s
+        }
+
+        .g-card:hover {
+            border-color: var(--amarillo);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .08)
+        }
+
+        .g-expr {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--azul);
+            margin-bottom: 10px
+        }
+
+        .g-opts {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .g-opts button {
+            padding: 8px 18px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+            font-size: .9em;
+            font-weight: 600;
+            transition: all .3s;
+            font-family: inherit
+        }
+
+        .g-opts button:hover:not(:disabled) {
+            border-color: var(--naranja)
+        }
+
+        .g-opts button.ok {
+            background: #e6f9ee;
+            border-color: #2d8659;
+            color: #2d8659
+        }
+
+        .g-opts button.no {
+            background: #fde8e8;
+            border-color: var(--rojo);
+            color: var(--rojo)
+        }
+
+        .g-fb {
+            font-size: .9em;
+            margin-top: 6px;
+            min-height: 20px;
+            font-weight: 600
+        }
+
+        .meta-list {
+            list-style: none;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left
+        }
+
+        .meta-list li {
+            padding: 14px 18px;
+            margin: 10px 0;
+            background: var(--blanco);
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
+            font-size: 1.05em;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .meta-list li .ic {
+            font-size: 1.5em
+        }
+
+        .coef-box {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin: 12px auto;
+            flex-wrap: wrap
+        }
+
+        .coef-pill {
+            background: var(--bg);
+            border: 2px solid var(--amarillo);
+            border-radius: 12px;
+            padding: 10px 20px;
+            font-size: 1.15em;
+            font-weight: 700;
+            color: var(--azul)
+        }
+
+        /* Fraction rendering */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 4px;
+            position: relative
+        }
+
+        .frac-num {
+            padding: 2px 8px 4px;
+            text-align: center
+        }
+
+        .frac-line {
+            width: 100%;
+            height: 2px;
+            background: currentColor;
+            min-width: 30px
+        }
+
+        .frac-den {
+            padding: 4px 8px 2px;
+            text-align: center
+        }
+
+        /* Square root rendering using inline SVG */
+        .sqrt {
+            display: inline-flex;
+            align-items: stretch;
+            vertical-align: middle;
+            margin: 0 2px;
+        }
+
+        .sqrt-sym {
+            display: flex;
+            align-items: stretch;
+            width: 0.8em;
+            margin-right: -1px;
+            margin-top: 0px;
+        }
+
+        .sqrt-sym svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
+        }
+
+        .sqrt-content {
+            border-top: 2px solid currentColor;
+            padding: 6px 6px 0;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        /* Math expression container */
+        .math-expr {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 1.15em;
+            font-weight: 700;
+            color: var(--azul);
+            margin: 10px auto;
+            flex-wrap: wrap
+        }
+
+        .math-expr.smaller {
+            font-size: 1em
+        }
+
+        .math-expr.white {
+            color: #fff
+        }
+
+        @media(max-width:700px) {
+            .slide {
+                padding: 24px 50px
+            }
+
+            h1 {
+                font-size: 1.6em
+            }
+
+            h2 {
+                font-size: 1.3em
+            }
+
+            .nav-arrow {
+                width: 42px;
+                height: 42px;
+                font-size: 18px
+            }
+
+            .nav-left {
+                left: 6px
+            }
+
+            .nav-right {
+                right: 6px
+            }
+
+            .kw-grid {
+                grid-template-columns: 1fr
+            }
+
+            .formula-box {
+                font-size: 1.3em;
+                padding: 16px 24px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="pres" id="pres">
+
+        <!-- S0: Portada -->
+        <div class="slide active">
+            <div class="card"
+                style="background:linear-gradient(135deg,var(--azul),#1a6b8a);color:#fff;text-align:center;padding:44px">
+                <div class="badge">Matemática · Tercero Básico · Lección 14</div>
+                <h1 style="color:#fff;margin-top:10px">Ecuaciones de Segundo Grado</h1>
+                <div class="anim-float" style="margin:20px auto">
+                    <svg width="280" height="180" viewBox="0 0 280 180">
+                        <!-- Eje x at y=140 -->
+                        <line x1="10" y1="140" x2="270" y2="140" stroke="rgba(255,255,255,.4)" stroke-width="2" />
+                        <!-- Eje y -->
+                        <line x1="140" y1="175" x2="140" y2="10" stroke="rgba(255,255,255,.4)" stroke-width="2" />
+                        <!-- Parabola: passes through (80,140) and (200,140) -->
+                        <path d="M20,56 Q140,280 260,56" fill="none" stroke="#f7be00" stroke-width="3"
+                            stroke-linecap="round" />
+                        <!-- Puntos de intersección -->
+                        <circle cx="80" cy="140" r="6" fill="#db6015" />
+                        <circle cx="200" cy="140" r="6" fill="#db6015" />
+                        <text x="68" y="160" font-size="11" fill="rgba(255,255,255,.8)" font-weight="600">x₁</text>
+                        <text x="192" y="160" font-size="11" fill="rgba(255,255,255,.8)" font-weight="600">x₂</text>
+                        <text x="248" y="136" font-size="12" fill="rgba(255,255,255,.6)" font-weight="600">eje x</text>
+                    </svg>
+                </div>
+                <p style="color:rgba(255,255,255,.9);font-size:1.15em;margin-top:10px">"Las ecuaciones cuadráticas nos
+                    permiten encontrar puntos donde una <strong>parábola</strong> corta al <strong>eje x</strong>."
+                </p>
+            </div>
+        </div>
+
+        <!-- S1: Objetivos -->
+        <div class="slide">
+            <span class="emoji-big anim-float">&#127919;</span>
+            <h2>Objetivos de Aprendizaje</h2>
+            <ul class="obj-list">
+                <li>&#10004; Recordar qué es una <strong>ecuación lineal</strong>.</li>
+                <li>&#10004; Comprender qué es una <strong>ecuación de segundo grado</strong>.</li>
+                <li>&#10004; Resolver ecuaciones cuadráticas por <strong>factorización</strong>.</li>
+                <li>&#10004; Resolver ecuaciones cuadráticas usando la <strong>fórmula general</strong>.</li>
+            </ul>
+        </div>
+
+        <!-- S2: Activación de conocimientos previos -->
+        <div class="slide">
+            <span class="emoji-big anim-float">&#129504;</span>
+            <h2>Activación de Conocimientos Previos</h2>
+            <div class="card" style="text-align:left">
+                <h3>Reflexiona:</h3>
+                <ul class="obj-list" style="margin-top:10px">
+                    <li>&#128313; ¿Qué es una ecuación lineal?</li>
+                    <li>&#128313; ¿Cuántas soluciones suele tener una ecuación lineal?</li>
+                    <li>&#128313; ¿Qué sucede si aparece un término con <strong>x²</strong>?</li>
+                </ul>
+                <p style="text-align:center;margin-top:18px;color:var(--naranja);font-weight:600">¡Estas ideas serán tu
+                    base para esta lección!</p>
+            </div>
+        </div>
+
+        <!-- S3: Repaso de Ecuaciones Lineales -->
+        <div class="slide">
+            <span class="emoji-big">&#128204;</span>
+            <h2>Repaso: Ecuaciones Lineales</h2>
+            <div class="card">
+                <p style="font-size:1.15em;margin-bottom:12px">Una <strong>ecuación lineal</strong> tiene la forma
+                    general:</p>
+                <div class="formula-box" style="max-width:300px">ax + b = 0</div>
+                <div class="example-box" style="margin-top:18px;text-align:center">
+                    <div class="ex-label">Ejemplo rápido:</div>
+                    <div class="step-grid">
+                        <span class="r">2x + 3</span><span>=</span><span>7</span>
+                        <span class="r">2x</span><span>=</span><span>7 − 3</span>
+                        <span class="r">2x</span><span>=</span><span>4</span>
+                        <span class="r sol">x</span><span>=</span><span class="sol">2</span>
+                    </div>
+                </div>
+                <div class="hl-blue" style="margin-top:16px;font-size:1.05em">Las ecuaciones lineales normalmente
+                    tienen <strong>una sola solución</strong>.</div>
+            </div>
+        </div>
+
+        <!-- S4: Ecuaciones de Segundo Grado - Forma general -->
+        <div class="slide">
+            <span class="emoji-big">&#128200;</span>
+            <h2>Ecuaciones de Segundo Grado</h2>
+            <div class="card">
+                <p style="font-size:1.1em;margin-bottom:14px">Una <strong>ecuación cuadrática</strong> tiene la forma
+                    general:</p>
+                <div class="formula-box">ax² + bx + c = 0</div>
+                <div class="kw-grid" style="margin-top:20px;grid-template-columns:1fr">
+                    <div class="kw-card"><strong>a ≠ 0</strong><span>El coeficiente de x² no puede ser cero, porque
+                            dejaría de ser cuadrática.</span></div>
+                </div>
+                <div class="hl-orange" style="margin-top:16px;font-size:1.05em">Se llaman <strong>ecuaciones
+                        cuadráticas</strong> porque aparece el término <strong>x²</strong>.</div>
+            </div>
+        </div>
+
+        <!-- S5: Número de soluciones -->
+        <div class="slide">
+            <span class="emoji-big anim-pulse">&#128161;</span>
+            <h2>Número de Soluciones</h2>
+            <div class="card" style="text-align:center">
+                <p style="font-size:1.15em;margin-bottom:16px">En general, una ecuación cuadrática tiene:</p>
+                <div class="hl-orange" style="font-size:1.4em">Dos soluciones</div>
+                <p style="margin-top:16px;font-size:1.05em">Estas se llaman las <strong>raíces</strong> de la ecuación.
+                </p>
+                <div class="kw-grid" style="margin-top:18px">
+                    <div class="kw-card"><strong>x₁</strong><span>Primera raíz</span></div>
+                    <div class="kw-card"><strong>x₂</strong><span>Segunda raíz</span></div>
+                </div>
+                <div class="hl-blue" style="margin-top:16px;font-size:1em">¡A diferencia de las ecuaciones
+                    lineales,<br>aquí
+                    buscamos <strong>dos valores</strong> de x!</div>
+            </div>
+        </div>
+
+        <!-- S6: Método 1 - Factorización intro -->
+        <div class="slide">
+            <span class="emoji-big">&#9881;&#65039;</span>
+            <h2>Método 1: Factorización</h2>
+            <div class="card" style="text-align:center">
+                <p style="font-size:1.1em;margin-bottom:16px">La factorización consiste en <strong>descomponer</strong>
+                    el trinomio en dos factores:</p>
+                <div class="formula-box" style="font-size:1.4em">ax² + bx + c = ( )( ) = 0</div>
+                <p style="margin-top:18px;font-size:1.05em">Luego aplicamos la <strong>propiedad del producto
+                        cero</strong>:</p>
+                <div class="hl-green" style="margin-top:12px;font-size:1.1em">Si A × B = 0, entonces A = 0 ó B = 0
+                </div>
+            </div>
+        </div>
+
+        <!-- S7: Caso 1 título -->
+        <div class="slide">
+            <span class="emoji-big">&#128221;</span>
+            <h2>Caso 1: Trinomio x² + bx + c</h2>
+            <div class="card" style="text-align:center">
+                <h3>Ejemplo 1</h3>
+                <div class="formula-box" style="margin-top:10px">x² + 5x + 6 = 0</div>
+                <p style="margin-top:18px;font-size:1.05em">Debemos buscar dos números que:</p>
+                <div class="kw-grid" style="margin-top:12px">
+                    <div class="kw-card"><strong>Sumen</strong><span>El coeficiente de x → <strong>5</strong></span>
+                    </div>
+                    <div class="kw-card"><strong>Multipliquen</strong><span>El término independiente →
+                            <strong>6</strong></span></div>
+                </div>
+                <div class="hl-blue" style="margin-top:16px;font-size:1.1em">Los números son <strong>2</strong> y
+                    <strong>3</strong> porque: 2 + 3 = 5 y 2 × 3 = 6
+                </div>
+            </div>
+        </div>
+
+        <!-- S8: Ejemplo 1 - Resolución -->
+        <div class="slide">
+            <h2>Ejemplo 1 – Resolución</h2>
+            <div class="card" style="text-align:center">
+                <div class="step-grid">
+                    <span class="lbl">Paso 1: Factorizar</span>
+                    <span class="r">x² + 5x + 6</span><span>=</span><span>0</span>
+                    <span class="r">(x + 2)(x + 3)</span><span>=</span><span>0</span>
+
+                    <span class="lbl">Paso 2: Propiedad del producto cero</span>
+                    <span class="r">x + 2</span><span>=</span><span>0</span>
+                    <span class="r">x + 3</span><span>=</span><span>0</span>
+
+                    <span class="lbl">Paso 3: Resolver cada ecuación</span>
+                    <span class="r sol">x₁</span><span>=</span><span class="sol">−2</span>
+                    <span class="r sol">x₂</span><span>=</span><span class="sol">−3</span>
+                </div>
+                <div class="hl-green" style="margin-top:16px;font-size:1.1em">Soluciones: <strong>x = −2</strong> y
+                    <strong>x = −3</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- S9: Caso 2 título -->
+        <div class="slide">
+            <span class="emoji-big">&#128221;</span>
+            <h2>Caso 2: Trinomio ax² + bx + c</h2>
+            <div class="card" style="text-align:center">
+                <h3>Ejemplo 2</h3>
+                <div class="formula-box" style="margin-top:10px">2x² + 7x + 3 = 0</div>
+                <p style="margin-top:18px;font-size:1.05em">Ahora el coeficiente de x² es <strong>a = 2</strong> (no es
+                    1). Debemos factorizar con más cuidado.</p>
+            </div>
+        </div>
+
+        <!-- S10: Ejemplo 2 - Resolución -->
+        <div class="slide">
+            <h2>Ejemplo 2 – Resolución</h2>
+            <div class="card" style="text-align:center">
+                <div class="step-grid">
+                    <span class="lbl">Paso 1: Factorizar el trinomio</span>
+                    <span class="r">2x² + 7x + 3</span><span>=</span><span>0</span>
+                    <span class="r">(2x + 1)(x + 3)</span><span>=</span><span>0</span>
+
+                    <span class="lbl">Paso 2: Aplicar producto cero</span>
+                    <span class="r">2x + 1</span><span>=</span><span>0</span>
+                    <span class="r">x + 3</span><span>=</span><span>0</span>
+
+                    <span class="lbl">Paso 3: Resolver</span>
+                    <span class="r">2x</span><span>=</span><span>−1</span>
+                    <span class="r sol">x₁</span><span>=</span><span class="sol">−1/2</span>
+                    <span class="r sol">x₂</span><span>=</span><span class="sol">−3</span>
+                </div>
+                <div class="hl-green" style="margin-top:16px;font-size:1.1em">Soluciones: <strong>x = −1/2</strong> y
+                    <strong>x = −3</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- S11: Método 2 - Fórmula General intro -->
+        <div class="slide">
+            <span class="emoji-big">&#128290;</span>
+            <h2>Método 2: Fórmula General</h2>
+            <div class="card" style="text-align:center">
+                <p style="font-size:1.1em;margin-bottom:16px">Cuando no es fácil factorizar, usamos la
+                    <strong>fórmula general</strong>:
+                </p>
+                <div class="formula-box" style="font-size:1.25em;max-width:520px;padding:28px 36px">
+                    <div class="math-expr white" style="font-size:1.3em">
+                        <span>x =</span>
+                        <span class="frac">
+                            <span class="frac-num">−b ± <span class="sqrt"><span class="sqrt-sym"><svg
+                                            viewBox="0 0 10 20" preserveAspectRatio="none">
+                                            <path d="M0,14 L3.5,18 L12,-1" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span><span class="sqrt-content">b² − 4ac</span></span></span>
+                            <span class="frac-line"></span>
+                            <span class="frac-den">2a</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="coef-box" style="margin-top:20px">
+                    <div class="coef-pill"><strong>a</strong> → coeficiente de x²</div>
+                    <div class="coef-pill"><strong>b</strong> → coeficiente de x</div>
+                    <div class="coef-pill"><strong>c</strong> → término independiente</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- S12: Ejemplo 3 - Identificar coeficientes -->
+        <div class="slide">
+            <span class="emoji-big">&#9997;&#65039;</span>
+            <h2>Ejemplo 3</h2>
+            <div class="card" style="text-align:center">
+                <p style="font-size:1.1em;margin-bottom:12px">Resolver usando la fórmula general:</p>
+                <div class="formula-box" style="margin-top:10px">x² − 5x + 6 = 0</div>
+                <p style="margin-top:20px;font-size:1.1em;font-weight:600;color:var(--azul)">Identificamos los
+                    coeficientes:</p>
+                <div class="coef-box" style="margin-top:14px">
+                    <div class="coef-pill">a = 1</div>
+                    <div class="coef-pill">b = −5</div>
+                    <div class="coef-pill">c = 6</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- S13: Ejemplo 3 - Resolución paso a paso -->
+        <div class="slide">
+            <h2>Ejemplo 3 – Resolución</h2>
+            <div class="card" style="text-align:center">
+                <div style="text-align:left;max-width:500px;margin:0 auto">
+                    <p class="lbl" style="color:var(--naranja);font-weight:600;margin-bottom:8px">Paso 1: Sustituir a,
+                        b, c en la fórmula</p>
+                    <div class="math-expr" style="justify-content:flex-start">
+                        <span>x =</span>
+                        <span class="frac">
+                            <span class="frac-num">−(−5) ± <span class="sqrt"><span class="sqrt-sym"><svg
+                                            viewBox="0 0 10 20" preserveAspectRatio="none">
+                                            <path d="M0,14 L3.5,18 L12,-1" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span><span class="sqrt-content">(−5)² − 4(1)(6)</span></span></span>
+                            <span class="frac-line"></span>
+                            <span class="frac-den">2(1)</span>
+                        </span>
+                    </div>
+
+                    <p class="lbl" style="color:var(--naranja);font-weight:600;margin-top:14px;margin-bottom:8px">Paso
+                        2: Resolver las operaciones</p>
+                    <div class="math-expr" style="justify-content:flex-start">
+                        <span>x =</span>
+                        <span class="frac">
+                            <span class="frac-num">5 ± <span class="sqrt"><span class="sqrt-sym"><svg
+                                            viewBox="0 0 10 20" preserveAspectRatio="none">
+                                            <path d="M0,14 L3.5,18 L12,-1" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span><span class="sqrt-content">25 − 24</span></span></span>
+                            <span class="frac-line"></span>
+                            <span class="frac-den">2</span>
+                        </span>
+                        <span>=</span>
+                        <span class="frac">
+                            <span class="frac-num">5 ± <span class="sqrt"><span class="sqrt-sym"><svg
+                                            viewBox="0 0 10 20" preserveAspectRatio="none">
+                                            <path d="M0,14 L3.5,18 L12,-1" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span><span class="sqrt-content">1</span></span></span>
+                            <span class="frac-line"></span>
+                            <span class="frac-den">2</span>
+                        </span>
+                        <span>=</span>
+                        <span class="frac">
+                            <span class="frac-num">5 ± 1</span>
+                            <span class="frac-line"></span>
+                            <span class="frac-den">2</span>
+                        </span>
+                    </div>
+
+                    <p class="lbl" style="color:var(--naranja);font-weight:600;margin-top:14px;margin-bottom:8px">Paso
+                        3: Separar en dos soluciones</p>
+                    <div class="math-expr" style="justify-content:flex-start;color:var(--naranja)">
+                        <span>x₁ =</span>
+                        <span class="frac">
+                            <span class="frac-num">5 + 1</span>
+                            <span class="frac-line"></span>
+                            <span class="frac-den">2</span>
+                        </span>
+                        <span>=</span>
+                        <span class="frac">
+                            <span class="frac-num">6</span>
+                            <span class="frac-line"></span>
+                            <span class="frac-den">2</span>
+                        </span>
+                        <span>= 3</span>
+                    </div>
+                    <div class="math-expr" style="justify-content:flex-start;color:var(--naranja);margin-top:6px">
+                        <span>x₂ =</span>
+                        <span class="frac">
+                            <span class="frac-num">5 − 1</span>
+                            <span class="frac-line"></span>
+                            <span class="frac-den">2</span>
+                        </span>
+                        <span>=</span>
+                        <span class="frac">
+                            <span class="frac-num">4</span>
+                            <span class="frac-line"></span>
+                            <span class="frac-den">2</span>
+                        </span>
+                        <span>= 2</span>
+                    </div>
+                </div>
+                <div class="hl-green" style="margin-top:16px;font-size:1.1em">Soluciones: <strong>x = 3</strong> y
+                    <strong>x = 2</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- S14: Ejemplo 4 - Presentación -->
+        <div class="slide">
+            <span class="emoji-big">&#128221;</span>
+            <h2>Ejemplo 4 (Fórmula general con a ≠ 1)</h2>
+            <div class="card" style="text-align:center">
+                <p style="font-size:1.1em;margin-bottom:12px">Resolver:</p>
+                <div class="formula-box" style="margin-top:10px">2x² − 3x − 2 = 0</div>
+                <p style="margin-top:20px;font-size:1.1em;font-weight:600;color:var(--azul)">Identificamos los
+                    coeficientes:</p>
+                <div class="coef-box" style="margin-top:14px">
+                    <div class="coef-pill">a = 2</div>
+                    <div class="coef-pill">b = −3</div>
+                    <div class="coef-pill">c = −2</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- S15: Ejemplo 4 - Paso 1: Sustituir -->
+        <div class="slide">
+            <h2>Ejemplo 4 – Paso 1: Sustituir</h2>
+            <div class="card" style="text-align:center">
+                <div style="text-align:left;max-width:550px;margin:0 auto">
+                    <p style="color:var(--naranja);font-weight:600;margin-bottom:12px">Sustituimos a = 2, b = −3, c = −2
+                        en la fórmula:</p>
+                    <div class="math-expr" style="justify-content:flex-start">
+                        <span>x =</span>
+                        <span class="frac">
+                            <span class="frac-num">−(−3) ± <span class="sqrt"><span class="sqrt-sym"><svg
+                                            viewBox="0 0 10 20" preserveAspectRatio="none">
+                                            <path d="M0,14 L3.5,18 L12,-1" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span><span class="sqrt-content">(−3)² − 4(2)(−2)</span></span></span>
+                            <span class="frac-line"></span>
+                            <span class="frac-den">2(2)</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- S16: Ejemplo 4 - Paso 2: Resolver operaciones -->
+        <div class="slide">
+            <h2>Ejemplo 4 – Paso 2: Resolver operaciones</h2>
+            <div class="card" style="text-align:center">
+                <div style="text-align:left;max-width:500px;margin:0 auto">
+                    <p style="color:var(--naranja);font-weight:600;margin-bottom:12px">Resolvemos dentro de la raíz y el
+                        denominador:</p>
+                    <div class="math-expr" style="justify-content:flex-start;margin-bottom:10px">
+                        <span>x =</span>
+                        <span class="frac">
+                            <span class="frac-num">3 ± <span class="sqrt"><span class="sqrt-sym"><svg
+                                            viewBox="0 0 10 20" preserveAspectRatio="none">
+                                            <path d="M0,14 L3.5,18 L12,-1" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span><span class="sqrt-content">9 + 16</span></span></span>
+                            <span class="frac-line"></span>
+                            <span class="frac-den">4</span>
+                        </span>
+                    </div>
+                    <div class="math-expr" style="justify-content:flex-start;margin-bottom:10px">
+                        <span>x =</span>
+                        <span class="frac">
+                            <span class="frac-num">3 ± <span class="sqrt"><span class="sqrt-sym"><svg
+                                            viewBox="0 0 10 20" preserveAspectRatio="none">
+                                            <path d="M0,14 L3.5,18 L12,-1" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg></span><span class="sqrt-content">25</span></span></span>
+                            <span class="frac-line"></span>
+                            <span class="frac-den">4</span>
+                        </span>
+                    </div>
+                    <div class="math-expr" style="justify-content:flex-start;font-size:1.3em">
+                        <span>x =</span>
+                        <span class="frac">
+                            <span class="frac-num">3 ± 5</span>
+                            <span class="frac-line"></span>
+                            <span class="frac-den">4</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- S17: Ejemplo 4 - Paso 3: Separar soluciones -->
+        <div class="slide">
+            <h2>Ejemplo 4 – Paso 3: Separar en dos soluciones</h2>
+            <div class="card" style="text-align:center">
+                <div style="text-align:left;max-width:450px;margin:0 auto">
+                    <p style="color:var(--naranja);font-weight:600;margin-bottom:10px">Con el signo +</p>
+                    <div class="math-expr" style="justify-content:flex-start;margin-bottom:6px">
+                        <span>x₁ =</span>
+                        <span class="frac">
+                            <span class="frac-num">3 + 5</span>
+                            <span class="frac-line"></span>
+                            <span class="frac-den">4</span>
+                        </span>
+                        <span>=</span>
+                        <span class="frac">
+                            <span class="frac-num">8</span>
+                            <span class="frac-line"></span>
+                            <span class="frac-den">4</span>
+                        </span>
+                        <span>=</span>
+                        <span style="color:var(--naranja)"><strong>2</strong></span>
+                    </div>
+
+                    <p style="color:var(--naranja);font-weight:600;margin-top:16px;margin-bottom:10px">Con el signo −
+                    </p>
+                    <div class="math-expr" style="justify-content:flex-start">
+                        <span>x₂ =</span>
+                        <span class="frac">
+                            <span class="frac-num">3 − 5</span>
+                            <span class="frac-line"></span>
+                            <span class="frac-den">4</span>
+                        </span>
+                        <span>=</span>
+                        <span class="frac">
+                            <span class="frac-num">−2</span>
+                            <span class="frac-line"></span>
+                            <span class="frac-den">4</span>
+                        </span>
+                        <span>=</span>
+                        <span style="color:var(--naranja)"><strong>−1/2</strong></span>
+                    </div>
+                </div>
+                <div class="hl-green" style="margin-top:16px;font-size:1.1em">Soluciones: <strong>x = 2</strong> y
+                    <strong>x = −1/2</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- S19: Actividad de comprensión -->
+        <div class="slide">
+            <span class="emoji-big">&#127919;</span>
+            <h2>Actividad de Comprensión</h2>
+            <div class="qbox" id="quiz1">
+                <div class="q-item">
+                    <div class="q-text">1. ¿Cuál de estas es una ecuación cuadrática?</div>
+                    <div class="q-opts">
+                        <button class="q-btn" onclick="checkQ(this,false,'q1')">3x + 5 = 0</button>
+                        <button class="q-btn" onclick="checkQ(this,true,'q1')">x² − 4x + 3 = 0</button>
+                        <button class="q-btn" onclick="checkQ(this,false,'q1')">2x = 10</button>
+                    </div>
+                    <div class="q-fb" id="q1-fb"></div>
+                    <button class="retry" id="q1-retry" onclick="retryQ('q1')">Reintentar</button>
+                </div>
+                <div class="q-item">
+                    <div class="q-text">2. ¿Cuántas soluciones tiene generalmente una ecuación cuadrática?</div>
+                    <div class="q-opts">
+                        <button class="q-btn" onclick="checkQ(this,false,'q2')">Una</button>
+                        <button class="q-btn" onclick="checkQ(this,true,'q2')">Dos</button>
+                        <button class="q-btn" onclick="checkQ(this,false,'q2')">Tres</button>
+                    </div>
+                    <div class="q-fb" id="q2-fb"></div>
+                    <button class="retry" id="q2-retry" onclick="retryQ('q2')">Reintentar</button>
+                </div>
+                <div class="q-item">
+                    <div class="q-text">3. Resuelve: x² + 3x + 2 = 0. Las soluciones son:</div>
+                    <div class="q-opts">
+                        <button class="q-btn" onclick="checkQ(this,true,'q3')">x = −1 y x = −2</button>
+                        <button class="q-btn" onclick="checkQ(this,false,'q3')">x = 1 y x = 2</button>
+                        <button class="q-btn" onclick="checkQ(this,false,'q3')">x = −1 y x = 3</button>
+                    </div>
+                    <div class="q-fb" id="q3-fb"></div>
+                    <button class="retry" id="q3-retry" onclick="retryQ('q3')">Reintentar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- S20: Juego educativo -->
+        <div class="slide">
+            <span class="emoji-big anim-pulse">&#127922;</span>
+            <h2>Juego: ¿Factoriza o Fórmula?</h2>
+            <p style="margin-bottom:14px">Decide si la ecuación se puede <strong>factorizar fácilmente</strong> o si
+                conviene usar la <strong>fórmula general</strong>.</p>
+            <div class="qbox" id="game1">
+                <div class="g-card">
+                    <div class="g-expr">x² + 7x + 12 = 0</div>
+                    <div class="g-opts">
+                        <button onclick="checkG(this,true,'g1')">Factorizar</button>
+                        <button onclick="checkG(this,false,'g1')">Fórmula general</button>
+                    </div>
+                    <div class="g-fb" id="g1-fb"></div>
+                </div>
+                <div class="g-card">
+                    <div class="g-expr">x² − 3x + 1 = 0</div>
+                    <div class="g-opts">
+                        <button onclick="checkG(this,false,'g2')">Factorizar</button>
+                        <button onclick="checkG(this,true,'g2')">Fórmula general</button>
+                    </div>
+                    <div class="g-fb" id="g2-fb"></div>
+                </div>
+                <div class="g-card">
+                    <div class="g-expr">x² − 9x + 20 = 0</div>
+                    <div class="g-opts">
+                        <button onclick="checkG(this,true,'g3')">Factorizar</button>
+                        <button onclick="checkG(this,false,'g3')">Fórmula general</button>
+                    </div>
+                    <div class="g-fb" id="g3-fb"></div>
+                </div>
+                <div class="g-card">
+                    <div class="g-expr">3x² + 2x − 7 = 0</div>
+                    <div class="g-opts">
+                        <button onclick="checkG(this,false,'g4')">Factorizar</button>
+                        <button onclick="checkG(this,true,'g4')">Fórmula general</button>
+                    </div>
+                    <div class="g-fb" id="g4-fb"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- S21: Aplicación práctica -->
+        <div class="slide">
+            <span class="emoji-big">&#128736;&#65039;</span>
+            <h2>Aplicación Práctica</h2>
+            <div class="card">
+                <h3>Problema contextual</h3>
+                <p style="text-align:left;margin-bottom:12px;max-width:100%">Un terreno rectangular tiene un
+                    <strong>área de 24 m²</strong>. Su largo es <strong>2 metros más</strong> que su ancho. ¿Cuáles son
+                    las dimensiones del terreno?
+                </p>
+                <div class="example-box" style="text-align:center;margin-top:10px">
+                    <div class="ex-label">Planteamiento:</div>
+                    <p style="margin-top:6px;font-size:1em">Si el ancho = x, entonces el largo = x + 2</p>
+                    <p style="margin-top:4px;font-size:1em">Área = ancho × largo</p>
+                </div>
+                <div class="step-grid" style="margin-top:14px">
+                    <span class="r">x(x + 2)</span><span>=</span><span>24</span>
+                    <span class="r">x² + 2x</span><span>=</span><span>24</span>
+                    <span class="r">x² + 2x − 24</span><span>=</span><span>0</span>
+                    <span class="lbl">Factorizar: buscamos dos números que sumen 2 y multipliquen −24: → 6 y −4</span>
+                    <span class="r">(x + 6)(x − 4)</span><span>=</span><span>0</span>
+                    <span class="r">x = −6</span><span></span><span>(no válido, medida negativa)</span>
+                    <span class="r sol">x = 4</span><span></span><span class="sol">✓ Ancho = 4 m, Largo = 6 m</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- S22: Refuerzo - Ejercicio 1 -->
+        <div class="slide">
+            <span class="emoji-big">&#128170;</span>
+            <h2>Refuerzo</h2>
+            <div class="qbox" id="quiz2">
+                <div class="q-item">
+                    <div class="q-text">1. Factoriza y resuelve: x² − 7x + 10 = 0</div>
+                    <div class="q-opts">
+                        <button class="q-btn" onclick="checkQ(this,true,'r1')">x = 2 y x = 5</button>
+                        <button class="q-btn" onclick="checkQ(this,false,'r1')">x = −2 y x = −5</button>
+                        <button class="q-btn" onclick="checkQ(this,false,'r1')">x = 1 y x = 10</button>
+                    </div>
+                    <div class="q-fb" id="r1-fb"></div>
+                    <button class="retry" id="r1-retry" onclick="retryQ('r1')">Reintentar</button>
+                </div>
+                <div class="q-item">
+                    <div class="q-text">2. Resuelve: 3x² + 5x − 2 = 0. Las soluciones son:</div>
+                    <div class="q-opts">
+                        <button class="q-btn" onclick="checkQ(this,false,'r2')">x = 1 y x = −2</button>
+                        <button class="q-btn" onclick="checkQ(this,true,'r2')">x = 1/3 y x = −2</button>
+                        <button class="q-btn" onclick="checkQ(this,false,'r2')">x = −1/3 y x = 2</button>
+                    </div>
+                    <div class="q-fb" id="r2-fb"></div>
+                    <button class="retry" id="r2-retry" onclick="retryQ('r2')">Reintentar</button>
+                </div>
+                <div class="q-item">
+                    <div class="q-text">3. Usando fórmula general, resuelve: x² + 2x − 15 = 0</div>
+                    <div class="q-opts">
+                        <button class="q-btn" onclick="checkQ(this,false,'r3')">x = 5 y x = −3</button>
+                        <button class="q-btn" onclick="checkQ(this,true,'r3')">x = 3 y x = −5</button>
+                        <button class="q-btn" onclick="checkQ(this,false,'r3')">x = −3 y x = −5</button>
+                    </div>
+                    <div class="q-fb" id="r3-fb"></div>
+                    <button class="retry" id="r3-retry" onclick="retryQ('r3')">Reintentar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- S23: Metacognición -->
+        <div class="slide">
+            <span class="emoji-big anim-float">&#129504;</span>
+            <h2>Metacognición</h2>
+            <div class="card" style="text-align:left">
+                <h3>Reflexiona sobre tu aprendizaje:</h3>
+                <ul class="meta-list" style="margin-top:14px">
+                    <li><span class="ic">&#129300;</span> ¿Qué método me resulta más fácil: factorización o fórmula
+                        general?</li>
+                    <li><span class="ic">&#128161;</span> ¿Cómo sé si puedo factorizar un trinomio?</li>
+                    <li><span class="ic">&#9989;</span> ¿Qué paso debo revisar si me equivoco?</li>
+                </ul>
+                <div class="example-box" style="margin-top:18px;text-align:center">
+                    <p style="color:var(--azul);font-weight:600">Consejo: Puedes <strong>verificar</strong> tus
+                        soluciones sustituyendo cada valor de x en la ecuación original. Si al sustituir obtienes
+                        <strong>0</strong>, ¡tu respuesta es correcta!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- S24: Cierre -->
+        <div class="slide">
+            <div class="card"
+                style="background:linear-gradient(135deg,var(--azul),#1a6b8a);color:#fff;text-align:center;padding:44px">
+                <span class="emoji-big anim-float">&#127775;</span>
+                <h1 style="color:#fff;font-size:1.8em">¡Excelente trabajo!</h1>
+                <div class="hl-orange"
+                    style="margin-top:20px;font-size:1.15em;background:rgba(255,255,255,.15);box-shadow:none">"Las
+                    ecuaciones cuadráticas nos permiten encontrar <strong>dos posibles soluciones</strong> para un mismo
+                    problema."</div>
+                <div class="kw-grid" style="margin-top:24px">
+                    <div class="kw-card" style="border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.1)">
+                        <strong style="color:#f7be00">Factorización</strong><span
+                            style="color:rgba(255,255,255,.8)">Descompone el trinomio en factores</span>
+                    </div>
+                    <div class="kw-card" style="border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.1)">
+                        <strong style="color:#f7be00">Fórmula General</strong><span
+                            style="color:rgba(255,255,255,.8)">Funciona siempre con cualquier ecuación</span>
+                    </div>
+                    <div class="kw-card" style="border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.1)">
+                        <strong style="color:#f7be00">Dos soluciones</strong><span
+                            style="color:rgba(255,255,255,.8)">Las raíces x₁ y x₂ de la ecuación</span>
+                    </div>
+                    <div class="kw-card" style="border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.1)">
+                        <strong style="color:#f7be00">Discriminante</strong><span style="color:rgba(255,255,255,.8)">b²
+                            − 4ac determina las soluciones</span>
+                    </div>
+                </div>
+                <p style="color:rgba(255,255,255,.9);margin-top:22px;font-size:1.1em;font-weight:700">COLEGIO ESCOLARIS
+                    ¡SIGUE ADELANTE!</p>
+            </div>
+        </div>
+
+    </div><!-- /pres -->
+
+    <!-- Navigation -->
+    <button class="nav-arrow nav-left" id="prev" onclick="go(-1)">&#10094;</button>
+    <button class="nav-arrow nav-right" id="next" onclick="go(1)">&#10095;</button>
+    <div class="progress-bar" id="prog"></div>
+    <div class="slide-num" id="snum"></div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        let cur = 0;
+        function show(n) {
+            slides.forEach((s, i) => { s.classList.remove('active', 'exit-left', 'exit-right'); if (i < n) s.classList.add('exit-left'); else if (i > n) s.classList.add('exit-right'); else s.classList.add('active') });
+            document.getElementById('prev').disabled = n === 0;
+            document.getElementById('next').disabled = n === slides.length - 1;
+            document.getElementById('prog').style.width = ((n / (slides.length - 1)) * 100) + '%';
+            document.getElementById('snum').textContent = (n + 1) + ' / ' + slides.length;
+        }
+        function go(d) { cur = Math.max(0, Math.min(slides.length - 1, cur + d)); show(cur) }
+        document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) });
+        show(0);
+
+        // Quiz logic
+        function checkQ(btn, ok, id) {
+            const btns = btn.parentElement.querySelectorAll('.q-btn');
+            btns.forEach(b => { b.disabled = true; b.classList.remove('ok', 'no') });
+            const fb = document.getElementById(id + '-fb');
+            const retry = document.getElementById(id + '-retry');
+            if (ok) { btn.classList.add('ok'); fb.className = 'q-fb show good'; fb.textContent = '¡Correcto! 🎉'; }
+            else { btn.classList.add('no'); fb.className = 'q-fb show bad'; fb.textContent = 'Incorrecto. Intenta de nuevo.'; retry.style.display = 'block'; }
+        }
+        function retryQ(id) {
+            const item = document.getElementById(id + '-fb').closest('.q-item');
+            item.querySelectorAll('.q-btn').forEach(b => { b.disabled = false; b.classList.remove('ok', 'no') });
+            document.getElementById(id + '-fb').className = 'q-fb';
+            document.getElementById(id + '-retry').style.display = 'none';
+        }
+
+        // Game logic
+        function checkG(btn, ok, id) {
+            const btns = btn.parentElement.querySelectorAll('button');
+            btns.forEach(b => { b.disabled = true; b.classList.remove('ok', 'no') });
+            const fb = document.getElementById(id + '-fb');
+            if (ok) { btn.classList.add('ok'); fb.textContent = '¡Correcto! ✅'; fb.style.color = '#2d8659'; }
+            else {
+                btn.classList.add('no'); fb.textContent = 'Incorrecto ❌ Piensa de nuevo.'; fb.style.color = '#993921';
+                setTimeout(() => { btns.forEach(b => { b.disabled = false; b.classList.remove('ok', 'no') }); fb.textContent = ''; }, 2000);
+            }
+        }
+    </script>
+</body>
+
+</html>
